@@ -5,7 +5,6 @@ import {
     NavItems,
     MobileNav,
     NavbarLogo,
-    NavbarButton,
     MobileNavHeader,
     MobileNavToggle,
     MobileNavMenu,
@@ -16,12 +15,16 @@ import Image from "next/image";
 export default function NavbarComponent() {
     const navItems = [
         {
-            name: "Features",
-            link: "#features",
+            name: "Home",
+            link: "#home",
         },
         {
-            name: "Pricing",
-            link: "#pricing",
+            name: "Projects",
+            link: "#projects",
+        },
+        {
+            name: "Experience",
+            link: "#experience",
         },
         {
             name: "Contact",
@@ -29,7 +32,7 @@ export default function NavbarComponent() {
         },
     ];
 
-    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
 
     return (
         <div className="relative w-full">
@@ -67,22 +70,6 @@ export default function NavbarComponent() {
                                 <span className="block">{item.name}</span>
                             </a>
                         ))}
-                        <div className="flex w-full flex-col gap-4">
-                            <NavbarButton
-                                onClick={() => setIsMobileMenuOpen(false)}
-                                variant="primary"
-                                className="w-full"
-                            >
-                                Login
-                            </NavbarButton>
-                            <NavbarButton
-                                onClick={() => setIsMobileMenuOpen(false)}
-                                variant="primary"
-                                className="w-full"
-                            >
-                                Book a call
-                            </NavbarButton>
-                        </div>
                     </MobileNavMenu>
                 </MobileNav>
             </Navbar>
