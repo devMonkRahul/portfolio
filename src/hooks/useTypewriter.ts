@@ -23,10 +23,9 @@ export function useTypewriter(
   const [phase, setPhase] = useState<"typing" | "deleting">("typing");
 
   useEffect(() => {
-    if (reduced) {
-      setDisplay(words[0] ?? "");
-      return;
-    }
+    // When reduced motion is on, the returned `text` already resolves to the
+    // first word, so the effect has nothing to animate.
+    if (reduced) return;
     const current = words[wordIndex % words.length] ?? "";
     let timeout: ReturnType<typeof setTimeout>;
 
@@ -46,8 +45,10 @@ export function useTypewriter(
           deleteSpeed,
         );
       } else {
-        setWordIndex((i) => (i + 1) % words.length);
-        setPhase("typing");
+        timeout = setTimeout(() => {
+          setWordIndex((i) => (i + 1) % words.length);
+          setPhase("typing");
+        }, 0);
       }
     }
 
