@@ -64,7 +64,7 @@ Almost everything is data-driven. Open **`src/lib/data.ts`** and edit:
 - **`socials`** — GitHub / LinkedIn / X / Email links
 - **`skillGroups`** — categorized tech (icons resolve automatically from `src/lib/icons.ts`)
 - **`projects`** — each project's title, category, description, tech, `github` / `demo` / `npm` links, and `featured` flag (featured ones show on the home page; all show on `/projects`)
-- **`experience`** — ⚠️ these are **placeholders** — replace them with your real roles/education (look for the `EDIT ME` comment)
+- **`experience`** — work, education, and community entries. Mark ongoing ones with `current: true` to surface them in the side-by-side "Currently" cards; the rest render as the timeline below. Supports `points` (bullets), `description`, `location`, and `note` (e.g. CGPA)
 
 ### Other common tweaks
 
@@ -88,4 +88,4 @@ This is a **static export**, so `npm run build` produces a fully static `out/` f
 
 ## 📧 Contact
 
-Rahul Pal — [@devMonkRahul](https://github.com/devMonkRahul) · [LinkedIn](https://linkedin.com/in/rahul---pal) · rahulpal521843@gmail.com
+Rahul Pal — [@devMonkRahul](https://github.com/devMonkRahul) · [LinkedIn](https://linkedin.com/in/rahul---pal) · rahulpal.dev0@gmail.com

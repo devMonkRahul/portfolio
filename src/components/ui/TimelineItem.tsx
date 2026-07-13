@@ -2,15 +2,21 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Briefcase, ChevronDown, GraduationCap } from "lucide-react";
+import { Briefcase, ChevronDown, GraduationCap, Users } from "lucide-react";
 import type { TimelineEntry } from "@/lib/types";
 import { Badge } from "./Badge";
+
+const iconByKind = {
+  work: Briefcase,
+  education: GraduationCap,
+  community: Users,
+} as const;
 
 export function TimelineItem({ entry }: { entry: TimelineEntry }) {
   const [hovered, setHovered] = useState(false);
   const [pinned, setPinned] = useState(false);
   const open = hovered || pinned;
-  const Icon = entry.kind === "education" ? GraduationCap : Briefcase;
+  const Icon = iconByKind[entry.kind];
 
   return (
     <div className="relative pl-12">
@@ -37,7 +43,15 @@ export function TimelineItem({ entry }: { entry: TimelineEntry }) {
         <div className="flex items-start justify-between gap-4">
           <div>
             <h3 className="font-display font-semibold">{entry.title}</h3>
-            <p className="text-sm text-accent">{entry.org}</p>
+            <p className="text-sm">
+              <span className="text-accent">{entry.org}</span>
+              {entry.location && (
+                <span className="text-muted"> · {entry.location}</span>
+              )}
+            </p>
+            {entry.note && (
+              <p className="mt-0.5 font-mono text-xs text-muted">{entry.note}</p>
+            )}
           </div>
           <div className="flex shrink-0 items-center gap-2">
             <span className="font-mono text-xs text-muted">{entry.period}</span>
@@ -56,9 +70,26 @@ export function TimelineItem({ entry }: { entry: TimelineEntry }) {
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="overflow-hidden"
             >
-              <p className="pt-3 text-sm leading-relaxed text-muted">
-                {entry.description}
-              </p>
+              {entry.points && entry.points.length > 0 ? (
+                <ul className="space-y-2 pt-3">
+                  {entry.points.map((point) => (
+                    <li
+                      key={point}
+                      className="flex gap-2.5 text-sm leading-relaxed text-muted"
+                    >
+                      <span
+                        className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-accent"
+                        aria-hidden
+                      />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : entry.description ? (
+                <p className="pt-3 text-sm leading-relaxed text-muted">
+                  {entry.description}
+                </p>
+              ) : null}
               {entry.tags && entry.tags.length > 0 && (
                 <div className="flex flex-wrap gap-1.5 pt-3">
                   {entry.tags.map((tag) => (

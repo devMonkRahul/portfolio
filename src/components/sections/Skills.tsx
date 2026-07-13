@@ -9,7 +9,7 @@ import { Reveal } from "../ui/Reveal";
 export function Skills() {
   return (
     <section id="skills" className="relative scroll-mt-24 px-6 py-24">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-5xl">
         <SectionHeading
           eyebrow="Skills"
           title="Tech I work with"

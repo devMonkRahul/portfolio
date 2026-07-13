@@ -27,11 +27,10 @@ export const profile = {
     "I've published an open-source npm auth toolkit, shipped full-stack apps end to end, and fine-tuned YOLO models for detection. I'm equally at home wiring up a Next.js frontend, a FastAPI backend, or a Linux box (Ubuntu, Kali, Arch).",
   ],
   location: "Kolkata, India",
-  email: "rahulpal521843@gmail.com",
+  email: "rahulpal.dev0@gmail.com",
   githubUsername: "devMonkRahul",
   openToWork: true,
-  /** Drop a PDF in /public and set this to e.g. "/Rahul_Pal_Resume.pdf" to show the Résumé button. */
-  resumeUrl: "",
+  resumeUrl: "/resume.pdf",
 };
 
 export const navLinks: NavLink[] = [
@@ -46,7 +45,7 @@ export const socials: Social[] = [
   { name: "GitHub", label: "GitHub", href: GH },
   { name: "LinkedIn", label: "LinkedIn", href: "https://linkedin.com/in/rahul---pal" },
   { name: "X", label: "X (Twitter)", href: "https://x.com/Rahul___Pal" },
-  { name: "Email", label: "Email", href: "mailto:rahulpal521843@gmail.com" },
+  { name: "Email", label: "Email", href: "mailto:rahulpal.dev0@gmail.com" },
 ];
 
 export const stats: Stat[] = [
@@ -210,34 +209,72 @@ export const projects: Project[] = [
 
 export const featuredProjects = projects.filter((p) => p.featured);
 
-// ⚠️ EDIT ME — placeholder experience & education.
-// Replace with your real roles, companies, dates, and details.
 export const experience: TimelineEntry[] = [
   {
-    period: "2025 — Present",
-    title: "Freelance Full-Stack & AI Developer",
-    org: "Self-employed",
+    period: "Sept 2025 — Present",
+    title: "Software Developer L-1",
+    org: "Institute of Engineering & Management",
+    location: "Kolkata, India",
     kind: "work",
-    description:
-      "Building full-stack web apps and ML-powered tools for clients — from auth systems and dashboards to computer-vision prototypes.",
-    tags: ["Next.js", "Python", "FastAPI"],
+    current: true,
+    points: [
+      "Engineering scalable microservices and managing full-cycle software development for enterprise-level MERN applications.",
+      "Mentoring junior interns and conducting code reviews to ensure high-quality, maintainable codebases.",
+      "Collaborating with cross-functional teams to define, design, and ship new features that improve user engagement.",
+    ],
+    tags: ["MERN", "Microservices", "Node.js"],
   },
   {
-    period: "2024",
-    title: "Frontend Developer Intern",
-    org: "Add your company",
-    kind: "work",
-    description:
-      "Placeholder role — replace with your real internship: what you built, the stack you used, and the impact you had.",
-    tags: ["React", "TypeScript"],
+    period: "Ongoing",
+    title: "Core Team Member — GDG Kolkata",
+    org: "Google Developer Groups",
+    location: "Kolkata, India",
+    kind: "community",
+    current: true,
+    points: [
+      "Mentor at Texibition Hackathon, providing technical guidance and architectural advice to student participants on full-stack development.",
+      "Core Web Development Team for DevFest Kolkata and Droid Fest Kolkata — building and maintaining community event platforms.",
+    ],
+    tags: ["GDG", "Mentorship", "Community"],
   },
   {
-    period: "2022 — 2026",
-    title: "B.Tech, Information Technology",
-    org: "IEM / UEM, Kolkata",
+    period: "Oct 2024 — Aug 2025",
+    title: "SDE Intern",
+    org: "IEMA Research & Development Pvt. Ltd.",
+    location: "Kolkata, India",
+    kind: "work",
+    points: [
+      "Developed and maintained backend components using Node.js and Express.",
+      "Collaborated on MERN stack projects, optimizing server-side functionality and API performance.",
+      "Enhanced application scalability and data management.",
+    ],
+    tags: ["Node.js", "Express", "MERN"],
+  },
+  {
+    period: "Oct 2023 — May 2025",
+    title: "Master of Computer Application",
+    org: "University of Engineering & Management",
+    location: "Kolkata, India",
+    note: "CGPA: 8.85",
     kind: "education",
     description:
-      "Coursework across data structures, DBMS, machine learning, and web technologies, with plenty of hands-on project work.",
-    tags: ["CS", "ML", "Web"],
+      "Advanced coursework across data structures, DBMS, machine learning, and software engineering, with a strong emphasis on hands-on project work.",
+    tags: ["DSA", "DBMS", "ML"],
+  },
+  {
+    period: "July 2020 — June 2023",
+    title: "B.Sc (Hons.) in Computer Science",
+    org: "University of Calcutta",
+    location: "Kolkata, India",
+    kind: "education",
+    description:
+      "Built strong foundations in computer science — programming, mathematics, and core CS theory.",
+    tags: ["CS", "Foundations"],
   },
 ];
+
+/** Ongoing roles — rendered as the side-by-side "Currently" cards. */
+export const currentRoles = experience.filter((e) => e.current);
+
+/** Everything prior — rendered as the vertical timeline below. */
+export const pastTimeline = experience.filter((e) => !e.current);

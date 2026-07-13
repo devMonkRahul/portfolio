@@ -91,8 +91,8 @@ export function Hero() {
             <Mail className="h-4 w-4" /> Get in touch
           </LinkButton>
           {profile.resumeUrl && (
-            <LinkButton href={profile.resumeUrl} variant="ghost" external>
-              Résumé
+            <LinkButton href={profile.resumeUrl} variant="outline" external>
+              Resume
             </LinkButton>
           )}
         </motion.div>

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { navLinks } from "@/lib/data";
@@ -42,18 +41,20 @@ export function Navbar() {
       )}
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <a href="#home" aria-label="Home" className="flex items-center gap-2">
-          <Image
-            src="/rahul.png"
-            alt="Rahul Pal logo"
-            width={36}
-            height={36}
-            className="h-9 w-9"
-            priority
+        <a
+          href="#home"
+          aria-label="Home"
+          className="flex items-center transition-opacity hover:opacity-80"
+        >
+          <img
+            src="/rahul-sign.svg"
+            alt="Rahul Pal"
+            width={60}
+            height={40}
+            decoding="async"
+            draggable={false}
+            className="h-14 w-auto select-none mix-blend-darken dark:mix-blend-lighten dark:invert"
           />
-          <span className="hidden font-display text-lg font-semibold sm:block">
-            Rahul<span className="text-accent">.</span>
-          </span>
         </a>
 
         <ul className="hidden items-center gap-1 md:flex">
